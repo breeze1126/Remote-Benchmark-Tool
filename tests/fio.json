@@ -1,0 +1,18 @@
+{
+  "id": "fio",
+  "name": "FIO 存储测试",
+  "description": "测试磁盘I/O读写性能",
+  "icon": "💾",
+  "install": "sudo apt-get update && sudo apt-get install -y fio",
+  "installCheck": "which fio",
+  "commands": {
+    "seq-read": "fio --name=seq-read --ioengine=libaio --direct=1 --bs=4k --iodepth=1 --rw=read --size=1G --runtime=30 --time_based --filename=/tmp/fio_test --readonly",
+    "seq-write": "fio --name=seq-write --ioengine=libaio --direct=1 --bs=4k --iodepth=1 --rw=write --size=1G --runtime=30 --time_based --filename=/tmp/fio_test",
+    "rand-read": "fio --name=rand-read --ioengine=libaio --direct=1 --bs=4k --iodepth=1 --rw=randread --size=1G --runtime=30 --time_based --filename=/tmp/fio_test --readonly",
+    "rand-write": "fio --name=rand-write --ioengine=libaio --direct=1 --bs=4k --iodepth=1 --rw=randwrite --size=1G --runtime=30 --time_based --filename=/tmp/fio_test"
+  },
+  "resultParse": {
+    "pattern": "IOPS=([\\\\d.]+k?)"
+  },
+  "cleanup": "rm -f /tmp/fio_test"
+}

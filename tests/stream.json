@@ -1,0 +1,15 @@
+{
+  "id": "stream",
+  "name": "Stream 内存带宽测试",
+  "description": "测试内存带宽性能",
+  "icon": "🧠",
+  "install": "sudo apt-get install -y stream",
+  "installCheck": "which stream",
+  "commands": {
+    "default": "stream"
+  },
+  "resultParse": {
+    "pattern": "Copy:\\\\s+([\\\\d.]+)"
+  },
+  "cleanup": ""
+}

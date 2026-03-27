@@ -1,0 +1,15 @@
+# Config (contains sensitive info)
+config.json
+
+# Dependencies
+node_modules/
+
+# Results
+results/
+
+# Logs
+*.log
+
+# System
+.DS_Store
+Thumbs.db
